@@ -23,6 +23,9 @@
     <string name="study_placeholder">Estudio sin nombre · Paciente sin nombre</string>
     <string name="linear_uncalibrated">Medidas lineales: sin calibrar</string>
     <string name="calibrate">CALIBRAR</string>
+    <string name="verify_calibration">VERIFICAR CALIBRACIÓN</string>
+    <string name="where_is_point">¿DÓNDE ESTÁ?</string>
+    <string name="fine_adjust">AJUSTE FINO</string>
     <string name="point_selected">Punto seleccionado</string>
     <string name="previous">ANTERIOR</string>
     <string name="where_is">DÓNDE ESTÁ</string>
