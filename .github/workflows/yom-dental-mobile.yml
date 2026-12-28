@@ -252,6 +252,15 @@ jobs:
                           card.append(pre);
                         } catch(e) { exportToast(e.message || 'No se pudo abrir la ficha.', true); }
                       }));
+                      actions.append(button('Preparar para restaurar',()=>{
+                        try {
+                          const loaded=parse(native.loadPatientAnalysis(record.id)).record;
+                          const payload=JSON.parse(loaded.payload);
+                          if(!payload.moduleState) throw new Error('Este registro no contiene estado editable del módulo. Guarda nuevamente el análisis con esta versión.');
+                          localStorage.setItem('yomDentalPendingRestore',JSON.stringify(payload.moduleState));
+                          exportToast('Restauración preparada. Abre el módulo '+record.module+' y pulsa “Restaurar pendiente”.');
+                        } catch(e) { exportToast(e.message || 'No se pudo preparar la restauración.', true); }
+                      }));
                       actions.append(button('Exportar respaldo JSON',()=>{
                         try {
                           const loaded=parse(native.loadPatientAnalysis(record.id)).record;
@@ -295,13 +304,23 @@ jobs:
                 const error=document.createElement('p');
                 error.style.cssText='color:#9b1c31';
                 root.append(patient.wrap,patientId.wrap,name.wrap,error);
-                const actions=button('Guardar análisis localmente',()=>{
+                const actions=button('Guardar análisis localmente',async ()=>{
                   try {
+                    const moduleState = await new Promise((resolve,reject)=>{
+                      let settled=false;
+                      const timer=setTimeout(()=>{if(!settled){settled=true;resolve(null);}},5000);
+                      window.dispatchEvent(new CustomEvent('yom:serialize-module',{detail:{
+                        resolve:value=>{if(!settled){settled=true;clearTimeout(timer);resolve(value);}},
+                        reject:error=>{if(!settled){settled=true;clearTimeout(timer);reject(error);}}
+                      }}));
+                    });
+                    if(!moduleState) throw new Error('No se pudo leer el estado editable. Abre un módulo de análisis y vuelve a intentarlo.');
                     const snapshot = JSON.parse(captureContext());
                     const currentTitle = document.querySelector('h1')?.textContent?.trim() || document.title;
                     const exportedStudy = window.__yomLastExportTitle === currentTitle ? (window.__yomLastExportJson || null) : null;
                     const payload = JSON.stringify({
                       snapshot,
+                      moduleState,
                       exportedStudy: exportedStudy ? JSON.parse(exportedStudy) : null,
                       exportedFileName: exportedStudy ? window.__yomLastExportName : null
                     });
@@ -330,7 +349,25 @@ jobs:
               const host=document.createElement('div');
               host.id='yom-android-local-toolbar';
               host.style.cssText='position:sticky;top:0;z-index:99999;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:7px 12px;background:#48263f;color:white;box-shadow:0 2px 7px rgba(0,0,0,.15)';
-              host.append(button('Guardar análisis',saveDialog),button('Mis análisis',savedDialog));
+              host.append(button('Guardar análisis',saveDialog),button('Mis análisis',savedDialog),button('Restaurar pendiente',()=>{
+                try {
+                  const raw=localStorage.getItem('yomDentalPendingRestore');
+                  if(!raw) { exportToast('No hay restauración pendiente.',true); return; }
+                  const data=JSON.parse(raw);
+                  window.dispatchEvent(new CustomEvent('yom:restore-module',{detail:data}));
+                  setTimeout(()=>{
+                    const expected=data.kind;
+                    const title=document.querySelector('h1')?.textContent?.toLowerCase()||'';
+                    const match=(expected==='photo'&&title.includes('fotográ'))||
+                      (expected==='cephalometry'&&title.includes('cefalom'))||
+                      (expected==='panoramic'&&title.includes('panorám'))||
+                      (expected==='models'&&title.includes('model'))||
+                      (expected==='dental-age'&&(title.includes('edad')||title.includes('maduración')));
+                    if(match){localStorage.removeItem('yomDentalPendingRestore');exportToast('Análisis restaurado. Revisa los datos e imágenes antes de continuar.');}
+                    else exportToast('Abre primero el módulo correspondiente y vuelve a pulsar Restaurar pendiente.',true);
+                  },250);
+                } catch(e) { exportToast(e.message||'No se pudo restaurar el análisis.',true); }
+              }));
               host.querySelectorAll('button').forEach(b=>{b.style.cssText='background:#fff;color:#48263f;border:0;border-radius:8px;padding:9px 12px;font-weight:600'});
               document.body.prepend(host);
             }
