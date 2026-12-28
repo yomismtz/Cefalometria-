@@ -1,6 +1,6 @@
 from pathlib import Path
 
-root = Path("source-web/clients/web/src")
+root = Path("src")
 
 def inject(path, anchor, block):
     p = root / path
