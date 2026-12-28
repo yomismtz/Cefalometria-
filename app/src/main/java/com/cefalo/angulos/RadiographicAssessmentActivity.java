@@ -730,8 +730,11 @@ public class RadiographicAssessmentActivity extends AppCompatActivity {
         if (requestCode != REQ_IMAGE || resultCode != RESULT_OK || data == null || data.getData() == null) return;
         Uri uri = data.getData();
         try {
-            int flags = data.getFlags() & (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
-            getContentResolver().takePersistableUriPermission(uri, flags & Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            int persistableFlags = data.getFlags()
+                    & (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+            if (persistableFlags != 0) {
+                getContentResolver().takePersistableUriPermission(uri, persistableFlags);
+            }
         } catch (Exception ignored) {
             // Some providers do not expose persistable permissions. The current session still works.
         }
