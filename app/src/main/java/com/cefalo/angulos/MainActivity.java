@@ -1,6 +1,7 @@
 package com.cefalo.angulos;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.activity.OnBackPressedCallback;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
@@ -70,6 +71,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         setContentView(webView);
+        registerBackNavigation();
         webView.loadUrl(START_URL);
     }
 
@@ -79,13 +81,19 @@ public class MainActivity extends AppCompatActivity {
         if (bridge != null) bridge.onActivityResult(requestCode, resultCode, data);
     }
 
-    @Override
-    public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) {
-            webView.goBack();
-            return;
-        }
-        super.onBackPressed();
+    private void registerBackNavigation() {
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (webView != null && webView.canGoBack()) {
+                    webView.goBack();
+                    return;
+                }
+                setEnabled(false);
+                getOnBackPressedDispatcher().onBackPressed();
+                setEnabled(true);
+            }
+        });
     }
 
     @Override
