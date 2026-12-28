@@ -8,6 +8,12 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.webkit.WebChromeClient;
+import android.webkit.WebSettings;
+import android.graphics.Color;
+import android.view.KeyEvent;
 import android.widget.TextView;
 
 public class MainActivity extends AppCompatActivity {
@@ -27,7 +33,8 @@ public class MainActivity extends AppCompatActivity {
         );
 
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+        openYomDental();
+        return;
 
         TextView btnSteiner = findViewById(R.id.btnSteiner);
         TextView btnVertebral = findViewById(R.id.btnVertebral);
@@ -66,6 +73,37 @@ public class MainActivity extends AppCompatActivity {
         // Wait until the window is attached before opening the first-run dialog.
         // This avoids BadToken-style launcher crashes on devices that attach slowly.
         getWindow().getDecorView().post(this::showEducationalDisclaimerOnce);
+    }
+
+    private void openYomDental() {
+        WebView webView = new WebView(this);
+        webView.setBackgroundColor(Color.WHITE);
+        WebSettings settings = webView.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(false);
+        settings.setAllowFileAccess(true);
+        settings.setAllowContentAccess(true);
+        settings.setMediaPlaybackRequiresUserGesture(true);
+        webView.setWebViewClient(new WebViewClient());
+        webView.setWebChromeClient(new WebChromeClient());
+        setContentView(webView);
+        webView.loadUrl("file:///android_asset/yomdental/index.html");
+    }
+
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if (keyCode == KeyEvent.KEYCODE_BACK) {
+            View content = findViewById(android.R.id.content);
+            if (content != null && content.getChildCount() > 0
+                    && content.getChildAt(0) instanceof WebView) {
+                WebView webView = (WebView) content.getChildAt(0);
+                if (webView.canGoBack()) {
+                    webView.goBack();
+                    return true;
+                }
+            }
+        }
+        return super.onKeyDown(keyCode, event);
     }
 
     private void setSafeClick(View view, View.OnClickListener listener) {
