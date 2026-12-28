@@ -87,6 +87,19 @@ public final class MeasurementCatalog {
         ));
 
         list.add(m(
+                "Inclinación SN / Frankfort",
+                TWO_LINES,
+                p("S", "N", "Po", "Or"),
+                Double.NaN, Double.NaN,
+                "Medida descriptiva entre SN y Frankfort · sin intervalo universal de normalidad adoptado",
+                "Marque S-N y el plano de Frankfort Po-Or.",
+                "",
+                "Describe la divergencia angular entre la base craneal anterior y el plano de Frankfort. No se aplica clasificación automática; interpretar con el análisis cefalométrico completo.",
+                "",
+                false
+        ));
+
+        list.add(m(
                 "Eje Y · NS / S-Gn",
                 TWO_LINES,
                 p("N", "S", "S", "Gn"),
