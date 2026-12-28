@@ -61,10 +61,15 @@ jobs:
             // Route generated PDF/JPG/PNG/JSON blobs into Android Downloads.
             const blobUrls = new Map();
             const originalCreateObjectURL = URL.createObjectURL.bind(URL);
+            const originalRevokeObjectURL = URL.revokeObjectURL.bind(URL);
             URL.createObjectURL = (blob) => {
               const url = originalCreateObjectURL(blob);
               if (blob instanceof Blob) blobUrls.set(url, blob);
               return url;
+            };
+            URL.revokeObjectURL = (url) => {
+              blobUrls.delete(url);
+              return originalRevokeObjectURL(url);
             };
             let toastTimer = 0;
             function exportToast(message, failed = false) {
@@ -98,6 +103,7 @@ jobs:
                       blob.text().then(text => {
                         window.__yomLastExportJson = text;
                         window.__yomLastExportName = filename;
+                        window.__yomLastExportTitle = document.querySelector('h1')?.textContent?.trim() || document.title;
                       });
                     }
                     exportToast('Archivo guardado en Descargas / Yom Dental: ' + filename);
