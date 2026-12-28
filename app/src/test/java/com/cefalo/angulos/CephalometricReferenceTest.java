@@ -53,8 +53,8 @@ public class CephalometricReferenceTest {
         assertEquals(36.0, mpSn.normalMax, 0.001);
 
         MeasurementDefinition upperNa = angular(defs, "Incisivo superior / NA · angular");
-        assertEquals(20.0, upperNa.normalMin, 0.001);
-        assertEquals(24.0, upperNa.normalMax, 0.001);
+        assertEquals(16.0, upperNa.normalMin, 0.001);
+        assertEquals(28.0, upperNa.normalMax, 0.001);
 
         MeasurementDefinition lowerNb = angular(defs, "Incisivo inferior / NB · angular");
         assertEquals(21.0, lowerNb.normalMin, 0.001);
@@ -91,12 +91,14 @@ public class CephalometricReferenceTest {
         assertEquals(25.0, se.normalMax, 0.001);
 
         LinearMeasurementDefinition upper = linear(defs, "Incisivo superior a NA · lineal");
-        assertEquals(2.0, upper.normalMin, 0.001);
-        assertEquals(6.0, upper.normalMax, 0.001);
+        assertTrue(Double.isNaN(upper.normalMin));
+        assertTrue(Double.isNaN(upper.normalMax));
+        assertTrue(upper.normText.contains("4 mm"));
 
         LinearMeasurementDefinition lower = linear(defs, "Incisivo inferior a NB · lineal");
-        assertEquals(3.0, lower.normalMin, 0.001);
-        assertEquals(5.0, lower.normalMax, 0.001);
+        assertTrue(Double.isNaN(lower.normalMin));
+        assertTrue(Double.isNaN(lower.normalMax));
+        assertTrue(lower.normText.contains("4 mm"));
     }
 
     @Test
