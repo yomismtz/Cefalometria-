@@ -57,6 +57,59 @@ jobs:
             const native = window.YomAndroid;
             const isAndroid = !!native && native.isAndroid();
             if (!isAndroid) return;
+
+            // Route generated PDF/JPG/PNG/JSON blobs into Android Downloads.
+            const blobUrls = new Map();
+            const originalCreateObjectURL = URL.createObjectURL.bind(URL);
+            URL.createObjectURL = (blob) => {
+              const url = originalCreateObjectURL(blob);
+              if (blob instanceof Blob) blobUrls.set(url, blob);
+              return url;
+            };
+            let toastTimer = 0;
+            function exportToast(message, failed = false) {
+              let toast = document.getElementById('yom-android-export-status');
+              if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'yom-android-export-status';
+                toast.style.cssText = 'position:fixed;left:12px;right:12px;bottom:16px;z-index:2147483647;padding:12px 16px;border-radius:12px;background:#1e3d32;color:#fff;font:600 14px system-ui;box-shadow:0 5px 24px #0004;text-align:center';
+                document.body.append(toast);
+              }
+              toast.style.background = failed ? '#8b263f' : '#1e3d32';
+              toast.textContent = message;
+              toast.hidden = false;
+              clearTimeout(toastTimer);
+              toastTimer = setTimeout(() => { toast.hidden = true; }, 4500);
+            }
+            const originalAnchorClick = HTMLAnchorElement.prototype.click;
+            HTMLAnchorElement.prototype.click = function() {
+              const url = this.href;
+              const filename = this.download;
+              const blob = blobUrls.get(url);
+              if (filename && blob) {
+                const reader = new FileReader();
+                reader.onload = () => {
+                  try {
+                    const dataUrl = String(reader.result || '');
+                    const base64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
+                    const response = JSON.parse(native.saveExport(filename, blob.type || 'application/octet-stream', base64));
+                    if (!response.ok) throw new Error(response.message || 'No se pudo guardar el archivo.');
+                    if (filename.toLowerCase().endsWith('.json')) {
+                      window.__yomLastExportJson = dataUrl ? atob(base64) : '';
+                      window.__yomLastExportName = filename;
+                    }
+                    exportToast('Archivo guardado en Descargas / Yom Dental: ' + filename);
+                  } catch (error) {
+                    exportToast(error.message || 'No se pudo guardar el archivo.', true);
+                  }
+                };
+                reader.onerror = () => exportToast('No se pudo leer el archivo generado.', true);
+                reader.readAsDataURL(blob);
+                return;
+              }
+              return originalAnchorClick.call(this);
+            };
+
             const parse = (value) => {
               const result = JSON.parse(value);
               if (!result.ok) throw new Error(result.message || 'Operación no completada.');
