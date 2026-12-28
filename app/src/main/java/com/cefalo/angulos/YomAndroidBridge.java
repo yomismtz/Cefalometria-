@@ -9,6 +9,8 @@ import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebView;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -18,14 +20,11 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.OutputStream;
-import java.nio.charset.StandardCharsets;
 
 public final class YomAndroidBridge {
     private final AppCompatActivity activity;
     private final WebView webView;
     private ValueCallback<Uri[]> fileCallback;
-    private String pendingMime = "application/octet-stream";
-    private String pendingName = "YomDental-archivo";
 
     public YomAndroidBridge(AppCompatActivity activity, WebView webView) {
         this.activity = activity;
@@ -144,7 +143,7 @@ public final class YomAndroidBridge {
         } catch (Exception ignored) { return "{\"ok\":false}"; }
     }
 
-    public WebChromeClient createChromeClient(ValueCallback<Uri[]> callback) {
+    public WebChromeClient createChromeClient() {
         return new WebChromeClient() {
             @Override
             public boolean onShowFileChooser(
@@ -152,7 +151,6 @@ public final class YomAndroidBridge {
                     ValueCallback<Uri[]> filePathCallback,
                     FileChooserParams fileChooserParams
             ) {
-                if (callback != null) callback.onReceiveValue(null);
                 if (fileCallback != null) fileCallback.onReceiveValue(null);
                 fileCallback = filePathCallback;
                 Intent intent = fileChooserParams.createIntent();
