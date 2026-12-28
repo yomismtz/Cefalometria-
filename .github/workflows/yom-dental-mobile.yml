@@ -44,7 +44,36 @@ jobs:
 
       - name: Build Yom Dental web app
         working-directory: source-web/clients/web
+        shell: bash
         run: |
+          set -euo pipefail
+          # Android consumes a read-only checkout of the web source. Remove a
+          # duplicate AudioBufferSourceNode cleanup that TypeScript narrows to
+          # never; the same cleanup already ran before the file-audio branch.
+          python3 - <<'PY'
+          from pathlib import Path
+          source = Path("src/birdAudio.ts")
+          text = source.read_text()
+          anchor = "  const context = getContext();"
+          start = text.index(anchor) + len(anchor)
+          redundant = """
+          
+            if (activeSource) {
+              try {
+                activeSource.stop();
+              } catch {
+                // The previous call may already have finished.
+              }
+              activeSource.disconnect();
+              activeSource = null;
+            }
+          """
+          tail = text[start:]
+          if redundant not in tail:
+              raise SystemExit("Expected duplicate audio cleanup block was not found")
+          text = text[:start] + tail.replace(redundant, "", 1)
+          source.write_text(text)
+          PY
           npm ci
           npm run build
 
