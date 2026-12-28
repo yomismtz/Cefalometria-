@@ -9,21 +9,18 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.WebResourceRequest;
 import android.graphics.Color;
-import android.view.KeyEvent;
 import android.view.View;
-import android.view.Window;
-import android.view.WindowManager;
+import android.webkit.WebViewAssetLoader;
 
 public class MainActivity extends AppCompatActivity {
 
     private WebView webView;
+    private YomAndroidBridge bridge;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // This Activity is the native shell only. All user-facing modules,
-        // visual identity, calculations and reports are built from the web repo.
         getWindow().setStatusBarColor(Color.rgb(72, 38, 63));
         getWindow().setNavigationBarColor(Color.BLACK);
 
@@ -43,27 +40,25 @@ public class MainActivity extends AppCompatActivity {
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
         settings.setGeolocationEnabled(false);
 
+        bridge = new YomAndroidBridge(this, webView);
+        webView.addJavascriptInterface(bridge, "YomAndroid");
+
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                // Keep navigation inside the bundled single-page application.
+                // Local SPA routes and resources remain inside the bundled application.
                 return false;
             }
         });
-        webView.setWebChromeClient(new WebChromeClient());
+        webView.setWebChromeClient(bridge.createChromeClient(null));
         setContentView(webView);
-
-        if (savedInstanceState != null) {
-            webView.restoreState(savedInstanceState);
-        } else {
-            webView.loadUrl("file:///android_asset/yomdental/index.html");
-        }
+        webView.loadUrl("file:///android_asset/yomdental/index.html");
     }
 
     @Override
-    protected void onSaveInstanceState(Bundle outState) {
-        if (webView != null) webView.saveState(outState);
-        super.onSaveInstanceState(outState);
+    protected void onActivityResult(int requestCode, int resultCode, android.content.Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (bridge != null) bridge.onActivityResult(requestCode, resultCode, data);
     }
 
     @Override
@@ -78,6 +73,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         if (webView != null) {
+            webView.removeJavascriptInterface("YomAndroid");
             webView.stopLoading();
             webView.loadUrl("about:blank");
             webView.clearHistory();
