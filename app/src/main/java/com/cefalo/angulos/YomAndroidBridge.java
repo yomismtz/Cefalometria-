@@ -165,6 +165,13 @@ public final class YomAndroidBridge {
         };
     }
 
+    public void cancelPendingFileChooser() {
+        if (fileCallback != null) {
+            fileCallback.onReceiveValue(null);
+            fileCallback = null;
+        }
+    }
+
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         if (requestCode != 7301 || fileCallback == null) return;
         Uri[] results = null;
