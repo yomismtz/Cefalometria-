@@ -1,0 +1,63 @@
+name: Build Yom Dental Android
+
+on:
+  push:
+    branches: ["feature/yom-dental-mobile"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout mobile repository
+        uses: actions/checkout@v4
+
+      - name: Checkout Yom Dental web source
+        uses: actions/checkout@v4
+        with:
+          repository: yomismtz/Yom_Dental_Analisis_Dentales
+          ref: feature/avis-multiplatform-local
+          path: source-web
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: source-web/clients/web/package-lock.json
+
+      - name: Build Yom Dental web app
+        working-directory: source-web/clients/web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Package web app into Android assets
+        run: |
+          mkdir -p app/src/main/assets/yomdental
+          cp -R source-web/clients/web/dist/. app/src/main/assets/yomdental/
+          test -s app/src/main/assets/yomdental/index.html
+          rm -f app/src/main/assets/yomdental/sw.js app/src/main/assets/yomdental/registerSW.js
+          find app/src/main/assets/yomdental -name '*.map' -delete
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug APK
+        run: gradle --no-daemon :app:assembleDebug
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: yom-dental-mobile-debug
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
