@@ -86,6 +86,7 @@ jobs:
               raise SystemExit("Could not set a relative Vite base for Android")
           vite_config.write_text(vite_text)
           PY
+          python3 "$GITHUB_WORKSPACE/ci/patch-module-persistence.py"
           npm ci
           npm run build
 
