@@ -4,9 +4,15 @@ on:
   push:
     branches: ["feature/yom-dental-mobile"]
   workflow_dispatch:
+  repository_dispatch:
+    types: [yom-dental-web-updated]
 
 permissions:
   contents: read
+
+concurrency:
+  group: yom-dental-mobile-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-android:
@@ -21,6 +27,14 @@ jobs:
           repository: yomismtz/Yom_Dental_Analisis_Dentales
           ref: feature/avis-multiplatform-local
           path: source-web
+          # Public source repository; no token or secrets needed.
+
+      - name: Record source revision
+        id: source
+        shell: bash
+        run: |
+          echo "sha=$(git -C source-web rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "web_branch=feature/avis-multiplatform-local" >> "$GITHUB_OUTPUT"
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -36,12 +50,17 @@ jobs:
           npm run build
 
       - name: Package web app into Android assets
+        shell: bash
         run: |
+          set -euo pipefail
           mkdir -p app/src/main/assets/yomdental
+          find app/src/main/assets/yomdental -mindepth 1 -maxdepth 1 -exec rm -rf {} +
           cp -R source-web/clients/web/dist/. app/src/main/assets/yomdental/
           test -s app/src/main/assets/yomdental/index.html
           rm -f app/src/main/assets/yomdental/sw.js app/src/main/assets/yomdental/registerSW.js
           find app/src/main/assets/yomdental -name '*.map' -delete
+          echo "${{ steps.source.outputs.sha }}" > app/src/main/assets/yomdental/WEB_SOURCE_COMMIT.txt
+          test -s app/src/main/assets/yomdental/assets/*.js
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -52,12 +71,29 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Run Android unit tests
+        run: gradle --no-daemon :app:testDebugUnitTest
+
       - name: Build debug APK
         run: gradle --no-daemon :app:assembleDebug
 
-      - name: Upload debug APK
+      - name: Verify APK includes the current web source
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          test -s "$APK"
+          unzip -l "$APK" | grep -q 'assets/yomdental/index.html'
+          unzip -p "$APK" assets/yomdental/WEB_SOURCE_COMMIT.txt | grep -Fx "${{ steps.source.outputs.sha }}"
+          sha256sum "$APK" | tee build-apk-sha256.txt
+          echo "apk_source_commit=${{ steps.source.outputs.sha }}" >> build-apk-sha256.txt
+
+      - name: Upload debug APK and source manifest
         uses: actions/upload-artifact@v4
         with:
           name: yom-dental-mobile-debug
-          path: app/build/outputs/apk/debug/*.apk
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            build-apk-sha256.txt
           if-no-files-found: error
+          retention-days: 30
