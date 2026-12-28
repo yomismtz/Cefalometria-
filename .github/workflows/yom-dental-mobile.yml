@@ -130,6 +130,14 @@ jobs:
               el.addEventListener('click', action);
               return el;
             };
+            const toBase64Utf8 = (value) => {
+              const bytes = new TextEncoder().encode(value);
+              let binary = '';
+              for (let i = 0; i < bytes.length; i += 0x8000) {
+                binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+              }
+              return btoa(binary);
+            };
             const field = (label, type, placeholder) => {
               const wrap = document.createElement('label');
               wrap.style.cssText = 'display:grid;gap:5px;margin:8px 0;font-size:14px';
@@ -192,14 +200,24 @@ jobs:
                       sub.textContent=record.title+' · '+new Date(record.updatedAt).toLocaleString();
                       const actions=document.createElement('div');
                       actions.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
-                      actions.append(button('Ver datos guardados',()=>{
+                      actions.append(button('Ver ficha guardada',()=>{
                         try {
                           const loaded=parse(native.loadPatientAnalysis(record.id)).record;
                           const pre=document.createElement('pre');
                           pre.style.cssText='white-space:pre-wrap;overflow:auto;max-height:45vh;background:#f7f4f6;padding:10px;border-radius:8px';
-                          pre.textContent=loaded.payload;
+                          try { pre.textContent=JSON.stringify(JSON.parse(loaded.payload),null,2); }
+                          catch { pre.textContent=loaded.payload; }
                           card.append(pre);
-                        } catch(e) { alert(e.message); }
+                        } catch(e) { exportToast(e.message || 'No se pudo abrir la ficha.', true); }
+                      }));
+                      actions.append(button('Exportar respaldo JSON',()=>{
+                        try {
+                          const loaded=parse(native.loadPatientAnalysis(record.id)).record;
+                          const filename=(record.title||'YomDental_analisis').replace(/[^A-Za-z0-9._-]/g,'_')+'_respaldo.json';
+                          const response=parse(native.saveExport(filename,'application/json',toBase64Utf8(loaded.payload)));
+                          if(!response.ok) throw new Error(response.message || 'No se pudo exportar el respaldo.');
+                          exportToast('Respaldo guardado en Descargas / Yom Dental.');
+                        } catch(e) { exportToast(e.message || 'No se pudo exportar el respaldo.', true); }
                       }));
                       actions.append(button('Eliminar',()=>{
                         if(!confirm('¿Eliminar este análisis guardado?')) return;
