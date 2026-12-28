@@ -81,7 +81,7 @@ inject("Cephalometry.tsx", '  const placed=Object.keys(points).length;', r"""
   }, [fileName,imageSize,points,selected,zoom,calibrationPoints,knownDistance,pxPerMm,ageYears,sex,finalized]);
 """)
 
-inject("DentalAge.tsx", '  const highestFishman=useMemo(()=>{let highest=0;for(let i=1;i<=11;i++){if(fishman[String(i)]==="Presente")highest=i;}return highest;},[fishman]);', r"""
+inject("DentalAge.tsx", ' const highestFishman=useMemo(()=>{let highest=0;for(let i=1;i<=11;i++){if(fishman[String(i)]==="Presente")highest=i;}return highest;},[fishman]);', r"""
   useEffect(() => {
     const onSerialize = (event: any) => event.detail?.resolve?.({ kind: "dental-age", state: { study, reportFormat, sex, stages, birthDate, examDate, eruption, notes, dentalImage, carpalImage, gpPlate, gpAge, gpNotes, gpConfirmed, fishman, carpalNotes, carpalSide, cervicalImage, cervicalStage, cervicalMorphology, cervicalNotes } });
     const onRestore = (event: any) => {
