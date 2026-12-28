@@ -1,7 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">YomCeph</string>
+    <string name="app_name">Yom Dental</string>
     <string name="app_slogan">Trace. Measure. Learn.</string>
+    <string name="section_lateral">LATERAL SKULL RADIOGRAPH</string>
+    <string name="section_panoramic">PANORAMIC RADIOGRAPH</string>
+    <string name="analysis_cvm">CERVICAL MATURATION · C2–C4 · CS1–CS6</string>
+    <string name="analysis_nolla">DENTAL DEVELOPMENT · NOLLA</string>
+    <string name="analysis_resorption">PRIMARY ROOT RESORPTION</string>
+    <string name="analysis_panoramic_review">COMPREHENSIVE PANORAMIC REVIEW</string>
+    <string name="verify_calibration">VERIFY CALIBRATION</string>
+    <string name="where_is_point">WHERE IS IT?</string>
+    <string name="fine_adjust">FINE ADJUSTMENT</string>
     <string name="analysis_steiner">CEPHALOMETRIC ANALYSIS</string>
     <string name="analysis_vertebral">CRANIOCERVICAL POSTURE</string>
     <string name="analysis_powell">FACIAL PROFILE</string>
