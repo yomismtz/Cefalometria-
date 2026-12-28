@@ -48,6 +48,178 @@ jobs:
           npm ci
           npm run build
 
+      - name: Add Android-only patient records and exports UI
+        run: |
+          set -euo pipefail
+          mkdir -p source-web/clients/web/dist/android
+          cat > source-web/clients/web/dist/android/yom-android.js <<'EOF'
+          (() => {
+            const native = window.YomAndroid;
+            const isAndroid = !!native && native.isAndroid();
+            if (!isAndroid) return;
+            const parse = (value) => {
+              const result = JSON.parse(value);
+              if (!result.ok) throw new Error(result.message || 'Operación no completada.');
+              return result;
+            };
+            const button = (text, action) => {
+              const el = document.createElement('button');
+              el.type = 'button';
+              el.textContent = text;
+              el.addEventListener('click', action);
+              return el;
+            };
+            const field = (label, type, placeholder) => {
+              const wrap = document.createElement('label');
+              wrap.style.cssText = 'display:grid;gap:5px;margin:8px 0;font-size:14px';
+              wrap.append(document.createTextNode(label));
+              const input = document.createElement('input');
+              input.type = type;
+              input.placeholder = placeholder || '';
+              input.style.cssText = 'width:100%;padding:12px;border:1px solid #b7a6b4;border-radius:10px;font:inherit;box-sizing:border-box';
+              wrap.append(input);
+              return {wrap,input};
+            };
+            const panelStyle = 'position:fixed;inset:0;z-index:2147483000;background:rgba(22,12,20,.55);display:flex;align-items:center;justify-content:center;padding:16px';
+            function openDialog(title, bodyBuilder) {
+              const overlay = document.createElement('div');
+              overlay.style.cssText = panelStyle;
+              const panel = document.createElement('section');
+              panel.style.cssText = 'width:min(560px,100%);max-height:85vh;overflow:auto;background:#fff;color:#30232e;border-radius:18px;padding:20px;box-shadow:0 16px 48px rgba(0,0,0,.3)';
+              const heading = document.createElement('h2');
+              heading.textContent = title;
+              heading.style.cssText = 'margin:0 0 14px;font-size:20px';
+              panel.append(heading);
+              const close = button('Cerrar',()=>overlay.remove());
+              close.style.cssText = 'padding:10px 14px;border:0;border-radius:9px;background:#eee;color:#30232e;margin-top:12px';
+              bodyBuilder(panel, overlay);
+              panel.append(close);
+              overlay.append(panel);
+              overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove();});
+              document.body.append(overlay);
+              return {panel,overlay};
+            }
+            function captureContext() {
+              const pathname = location.pathname;
+              const title = document.querySelector('h1')?.textContent?.trim() || document.title;
+              const visible = [...document.querySelectorAll('input,select,textarea')]
+                .filter(el => el.type !== 'file' && el.type !== 'password')
+                .map(el => ({label: el.getAttribute('aria-label') || el.id || el.name || el.closest('label')?.innerText?.trim() || el.previousElementSibling?.textContent?.trim() || 'Campo',value:el.type==='checkbox'?el.checked:el.value}))
+                .filter(x => x.value !== '' && x.value !== false);
+              const headings = [...document.querySelectorAll('h2,h3')].map(x=>x.textContent.trim()).filter(Boolean);
+              const tables = [...document.querySelectorAll('table')].map(table => [...table.rows].map(row=>[...row.cells].map(cell=>cell.innerText.trim())));
+              const text = [...document.querySelectorAll('[aria-live],.result-card,.result-panel,.results-panel,.results,.automatic-conclusions')].map(x=>x.innerText).filter(Boolean);
+              return JSON.stringify({url:pathname,title,fields:visible,sections:headings,tables,results:text});
+            }
+            function savedDialog() {
+              const {panel,overlay}=openDialog('Análisis guardados por paciente',(root,ov)=>{
+                const search=field('Buscar paciente o módulo','search','Nombre del paciente');
+                root.append(search.wrap);
+                const list=document.createElement('div');
+                list.style.cssText='display:grid;gap:8px;margin-top:10px';
+                root.append(list);
+                const refresh=()=>{
+                  list.replaceChildren();
+                  try {
+                    const response=parse(native.listPatientAnalyses(search.input.value));
+                    response.records.forEach(record=>{
+                      const card=document.createElement('article');
+                      card.style.cssText='border:1px solid #ddd;border-radius:12px;padding:12px';
+                      const name=document.createElement('strong');
+                      name.textContent=record.patientName+' · '+record.module;
+                      const sub=document.createElement('p');
+                      sub.textContent=record.title+' · '+new Date(record.updatedAt).toLocaleString();
+                      const actions=document.createElement('div');
+                      actions.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+                      actions.append(button('Ver datos guardados',()=>{
+                        try {
+                          const loaded=parse(native.loadPatientAnalysis(record.id)).record;
+                          const pre=document.createElement('pre');
+                          pre.style.cssText='white-space:pre-wrap;overflow:auto;max-height:45vh;background:#f7f4f6;padding:10px;border-radius:8px';
+                          pre.textContent=loaded.payload;
+                          card.append(pre);
+                        } catch(e) { alert(e.message); }
+                      }));
+                      actions.append(button('Eliminar',()=>{
+                        if(!confirm('¿Eliminar este análisis guardado?')) return;
+                        try { parse(native.deletePatientAnalysis(record.id)); refresh(); }
+                        catch(e) { alert(e.message); }
+                      }));
+                      card.append(name,sub,actions); list.append(card);
+                    });
+                    if(!response.records.length) {
+                      const empty=document.createElement('p');
+                      empty.textContent='No hay análisis guardados en este dispositivo.';
+                      list.append(empty);
+                    }
+                  } catch(e) {
+                    const err=document.createElement('p'); err.textContent=e.message; list.append(err);
+                  }
+                };
+                search.input.addEventListener('input',refresh);
+                refresh();
+                const removeAll=button('Eliminar todos los análisis guardados',()=>{
+                  if(!confirm('Esta acción elimina todos los registros guardados en este dispositivo.')) return;
+                  try { parse(native.deleteAllPatientAnalyses()); refresh(); } catch(e) { alert(e.message); }
+                });
+                removeAll.style.cssText='padding:10px;border:0;border-radius:9px;background:#8b263f;color:white;margin-top:12px';
+                root.append(removeAll);
+              });
+            }
+            function saveDialog() {
+              const {panel,overlay}=openDialog('Guardar análisis en este dispositivo',(root,ov)=>{
+                const patient=field('Paciente (nombre o identificador)','text','Paciente / código');
+                const patientId=field('Identificador opcional','text','ID local');
+                const name=field('Nombre del análisis','text','Ej. Cefalometría inicial');
+                const error=document.createElement('p');
+                error.style.cssText='color:#9b1c31';
+                root.append(patient.wrap,patientId.wrap,name.wrap,error);
+                const actions=button('Guardar análisis localmente',()=>{
+                  try {
+                    const payload=captureContext();
+                    const result=parse(native.savePatientAnalysis(JSON.stringify({
+                      patientName:patient.input.value,
+                      patientId:patientId.input.value,
+                      module:document.querySelector('h1')?.textContent?.trim()||'Análisis',
+                      title:name.input.value||document.querySelector('h1')?.textContent?.trim()||'Análisis',
+                      payload
+                    })));
+                    error.style.color='#187344';
+                    error.textContent='Análisis guardado en este dispositivo.';
+                    actions.disabled=true;
+                  } catch(e) { error.textContent=e.message; }
+                });
+                actions.style.cssText='padding:12px 16px;background:#48263f;color:white;border:0;border-radius:10px;font-weight:600';
+                root.append(actions);
+                const note=document.createElement('small');
+                note.textContent='El registro queda cifrado en este dispositivo. No se envía a internet ni se comparte con la versión web.';
+                note.style.cssText='display:block;margin-top:12px;color:#62535f';
+                root.append(note);
+              });
+            }
+            function mount() {
+              if(document.getElementById('yom-android-local-toolbar')) return;
+              const host=document.createElement('div');
+              host.id='yom-android-local-toolbar';
+              host.style.cssText='position:sticky;top:0;z-index:99999;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:7px 12px;background:#48263f;color:white;box-shadow:0 2px 7px rgba(0,0,0,.15)';
+              host.append(button('Guardar análisis',saveDialog),button('Mis análisis',savedDialog));
+              host.querySelectorAll('button').forEach(b=>{b.style.cssText='background:#fff;color:#48263f;border:0;border-radius:8px;padding:9px 12px;font-weight:600'});
+              document.body.prepend(host);
+            }
+            if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mount,{once:true});
+            else mount();
+            new MutationObserver(()=>mount()).observe(document.documentElement,{childList:true,subtree:true});
+          })();
+          EOF
+          cat >> source-web/clients/web/dist/index.html <<'EOF'
+          <script src="./android/yom-android.js"></script>
+          EOF
+          # Android must not register a PWA service worker; the APK bundles all static assets.
+          sed -i 's#<script src="./android/yom-android.js"></script>##' source-web/clients/web/dist/index.html
+          sed -i 's#</body>#<script src="./android/yom-android.js"></script></body>#' source-web/clients/web/dist/index.html
+          rm -f source-web/clients/web/dist/sw.js source-web/clients/web/dist/registerSW.js
+          grep -q 'yom-android.js' source-web/clients/web/dist/index.html
+
       - name: Package web app into Android assets
         shell: bash
         run: |
