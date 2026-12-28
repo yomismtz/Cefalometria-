@@ -73,6 +73,18 @@ jobs:
               raise SystemExit("Expected duplicate audio cleanup block was not found")
           text = text[:start] + tail.replace(redundant, "", 1)
           source.write_text(text)
+
+          # The APK serves the built site from /assets/yomdental/. Use
+          # relative asset URLs so every JS/CSS/image resolves inside the APK.
+          vite_config = Path("vite.config.ts")
+          vite_text = vite_config.read_text()
+          vite_text = vite_text.replace(
+              "base: process.env.GITHUB_PAGES === 'true' ? '/Yom_Dental_Analisis_Dentales/' : '/',",
+              "base: './',"
+          )
+          if "base: './'," not in vite_text:
+              raise SystemExit("Could not set a relative Vite base for Android")
+          vite_config.write_text(vite_text)
           PY
           npm ci
           npm run build
