@@ -15,7 +15,7 @@ import androidx.appcompat.app.AppCompatActivity;
 public class InfoActivity extends AppCompatActivity {
 
     private static final String PRIVACY_URL =
-            "https://github.com/yomismtz/-ngulos-cefalometricos/blob/main/PRIVACY_POLICY.md";
+            "https://yomismtz.github.io/Cefalometria-/privacy/";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,7 +54,7 @@ public class InfoActivity extends AppCompatActivity {
         content.setPadding(dp(18), dp(18), dp(18), dp(28));
 
         TextView brand = new TextView(this);
-        brand.setText("YomCeph\nTraza. Mide. Aprende.");
+        brand.setText("Yom Dental\nAnálisis Dentales");
         brand.setTextColor(getColor(R.color.brand_purple));
         brand.setTextSize(22f);
         brand.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
@@ -65,7 +65,7 @@ public class InfoActivity extends AppCompatActivity {
 
         content.addView(section(
                 "Uso educativo",
-                "YomCeph es una herramienta educativa para apoyar el aprendizaje y la práctica de trazados cefalométricos. " +
+                "Yom Dental es una herramienta educativa para apoyar el aprendizaje y la práctica de análisis dentales y cefalométricos. " +
                 "No es un dispositivo médico y no diagnostica, trata, cura ni previene ninguna afección médica. " +
                 "Los resultados son referencias cefalométricas orientativas y deben revisarse con criterio profesional."
         ));
@@ -78,14 +78,15 @@ public class InfoActivity extends AppCompatActivity {
 
         content.addView(section(
                 "Privacidad",
-                "La app puede guardar en el dispositivo radiografías seleccionadas por el usuario, nombre del estudio, nombre del paciente, edad, sexo, puntos y calibración. " +
-                "YomCeph no crea cuentas, no contiene anuncios ni analítica y no envía estos datos a servidores del desarrollador. " +
-                "Los estudios permanecen localmente en el dispositivo salvo que el usuario exporte o comparta archivos por su cuenta."
+                "La versión Android permite guardar de forma opcional expedientes de análisis por paciente en el dispositivo. " +
+                "Los expedientes se cifran con una clave protegida por Android Keystore; los metadatos también se almacenan cifrados. " +
+                "La aplicación no crea cuentas ni sincroniza expedientes con servidores. Los informes exportados se guardan en Descargas / Yom Dental y solo se comparten si el usuario decide hacerlo. " +
+                "La versión web no incorpora este archivo local por paciente."
         ));
 
         content.addView(section(
                 "Uso responsable de radiografías",
-                "Para actividades docentes, use radiografías anonimizadas o datos autorizados. Evite introducir información identificable de pacientes si no cuenta con autorización para utilizarla."
+                "Para actividades docentes, use radiografías anonimizadas o datos autorizados. Evite introducir información identificable de pacientes si no cuenta con autorización para utilizarla. Proteja el dispositivo con bloqueo de pantalla y elimine los expedientes cuando ya no sean necesarios."
         ));
 
         TextView privacy = button(
