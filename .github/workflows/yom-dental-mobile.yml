@@ -95,8 +95,10 @@ jobs:
                     const response = JSON.parse(native.saveExport(filename, blob.type || 'application/octet-stream', base64));
                     if (!response.ok) throw new Error(response.message || 'No se pudo guardar el archivo.');
                     if (filename.toLowerCase().endsWith('.json')) {
-                      window.__yomLastExportJson = dataUrl ? atob(base64) : '';
-                      window.__yomLastExportName = filename;
+                      blob.text().then(text => {
+                        window.__yomLastExportJson = text;
+                        window.__yomLastExportName = filename;
+                      });
                     }
                     exportToast('Archivo guardado en Descargas / Yom Dental: ' + filename);
                   } catch (error) {
