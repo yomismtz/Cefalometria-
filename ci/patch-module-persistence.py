@@ -117,7 +117,7 @@ inject("Panoramic.tsx", '  const completed = useMemo(() => REVIEW.filter((item) 
   },[analysisType,fileName,photoDataUrl,imageSize,answers,details,presentTeeth,observations,conclusion,status,format]);
 """)
 
-inject("ModelAnalysis.tsx", '  const canExport=Object.values(images).some(Boolean);', r"""
+inject("ModelAnalysis.tsx", ' const canExport=Object.values(images).some(Boolean);', r"""
   useEffect(() => {
     const onSerialize = async (event: any) => {
       try {
