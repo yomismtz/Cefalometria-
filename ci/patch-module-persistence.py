@@ -158,11 +158,11 @@ inject("main.tsx", '  const canComplete = missingPhotoPoints.length === 0 && pen
           const canvas=document.createElement("canvas");canvas.width=imageRef.current.naturalWidth;canvas.height=imageRef.current.naturalHeight;
           canvas.getContext("2d")?.drawImage(imageRef.current,0,0);imageDataUrl=canvas.toDataURL("image/jpeg",0.92);canvas.width=0;canvas.height=0;
         }
-        event.detail?.resolve?.({kind:"photo",state:{mode,imageDataUrl,fileName,imageSize,zoom,points,selectedPoint,activePoint,visualValues,observations,conclusion,status,reportFormat,paletteId,fontSize,fontChoice,fontBold,fontItalic,colorVisionMode,pdfTypeface}});
+        if(screen!=="photo") return; event.detail?.resolve?.({kind:"photo",state:{screen,mode,imageDataUrl,fileName,imageSize,zoom,points,selectedPoint,activePoint,visualValues,observations,conclusion,status,reportFormat,paletteId,fontSize,fontChoice,fontBold,fontItalic,colorVisionMode,pdfTypeface}});
       }catch(error){event.detail?.reject?.(error);}
     };
     const onRestore=(event:any)=>{
-      const data=event.detail;if(data?.kind!=="photo"||!data.state)return;const s=data.state;
+      const data=event.detail;if(data?.kind!=="photo"||!data.state)return;const s=data.state;setScreen("photo");
       setMode(s.mode||"facial_frontal");setFileName(s.fileName||"");setImageSize(s.imageSize||null);
       setZoom(Number(s.zoom)||0.7);setPoints(s.points||{});setSelectedPoint(s.selectedPoint||"");setActivePoint(s.activePoint||"");
       setVisualValues(s.visualValues||{});setObservations(s.observations||"");setConclusion(s.conclusion||"");
@@ -174,6 +174,6 @@ inject("main.tsx", '  const canComplete = missingPhotoPoints.length === 0 && pen
     };
     window.addEventListener("yom:serialize-module",onSerialize);window.addEventListener("yom:restore-module",onRestore);
     return()=>{window.removeEventListener("yom:serialize-module",onSerialize);window.removeEventListener("yom:restore-module",onRestore);};
-  },[mode,fileName,imageSize,zoom,points,selectedPoint,activePoint,visualValues,observations,conclusion,status,reportFormat,paletteId,fontSize,fontChoice,fontBold,fontItalic,colorVisionMode,pdfTypeface]);
+  },[screen,mode,fileName,imageSize,zoom,points,selectedPoint,activePoint,visualValues,observations,conclusion,status,reportFormat,paletteId,fontSize,fontChoice,fontBold,fontItalic,colorVisionMode,pdfTypeface]);
 """)
 print("Added module-level serialization and restoration hooks for all five analysis modules.")
