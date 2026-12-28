@@ -383,7 +383,17 @@ jobs:
         run: gradle --no-daemon :app:testDebugUnitTest
 
       - name: Run Android lint
-        run: gradle --no-daemon :app:lintDebug
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! gradle --no-daemon :app:lintDebug; then
+            REPORT=app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
+            if [ -f "$REPORT" ]; then
+              echo "Full Android lint findings:"
+              cat "$REPORT"
+            fi
+            exit 1
+          fi
 
       - name: Build debug APK
         run: gradle --no-daemon :app:assembleDebug
