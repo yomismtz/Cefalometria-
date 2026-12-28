@@ -237,12 +237,19 @@ jobs:
                 root.append(patient.wrap,patientId.wrap,name.wrap,error);
                 const actions=button('Guardar análisis localmente',()=>{
                   try {
-                    const payload=captureContext();
+                    const snapshot = JSON.parse(captureContext());
+                    const currentTitle = document.querySelector('h1')?.textContent?.trim() || document.title;
+                    const exportedStudy = window.__yomLastExportTitle === currentTitle ? (window.__yomLastExportJson || null) : null;
+                    const payload = JSON.stringify({
+                      snapshot,
+                      exportedStudy: exportedStudy ? JSON.parse(exportedStudy) : null,
+                      exportedFileName: exportedStudy ? window.__yomLastExportName : null
+                    });
                     const result=parse(native.savePatientAnalysis(JSON.stringify({
                       patientName:patient.input.value,
                       patientId:patientId.input.value,
-                      module:document.querySelector('h1')?.textContent?.trim()||'Análisis',
-                      title:name.input.value||document.querySelector('h1')?.textContent?.trim()||'Análisis',
+                      module:currentTitle||'Análisis',
+                      title:name.input.value||currentTitle||'Análisis',
                       payload
                     })));
                     error.style.color='#187344';
