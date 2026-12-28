@@ -50,7 +50,7 @@ public class MainActivity extends AppCompatActivity {
                 return false;
             }
         });
-        webView.setWebChromeClient(bridge.createChromeClient(null));
+        webView.setWebChromeClient(bridge.createChromeClient());
         setContentView(webView);
         webView.loadUrl("file:///android_asset/yomdental/index.html");
     }
