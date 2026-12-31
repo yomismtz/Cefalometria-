@@ -74,34 +74,14 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
-    private void showPalettePicker() {\n        startActivity(new Intent(this, BirdSelectionActivity.class));\n        return;\n        /* legacy dialog retained temporarily for safe rollback */
-        java.util.List<BirdPaletteCatalog.Palette> palettes = BirdPaletteCatalog.all(this);
-        if (palettes.isEmpty()) {
-            new AlertDialog.Builder(this)
-                    .setTitle("Paletas no disponibles")
-                    .setMessage("No se pudo cargar el catálogo local de aves.")
-                    .setPositiveButton(R.string.understood, null)
-                    .show();
-            return;
-        }
-        String[] labels = new String[palettes.size()];
-        int selectedIndex = 0;
-        BirdPaletteCatalog.Palette selected = BirdPaletteCatalog.selected(this);
-        for (int i = 0; i < palettes.size(); i++) {
-            labels[i] = palettes.get(i).name;
-            if (selected != null && palettes.get(i).id.equals(selected.id)) selectedIndex = i;
-        }
-        new AlertDialog.Builder(this)
-                .setTitle("Elige tu ave y paleta")
-                .setSingleChoiceItems(labels, selectedIndex, (dialog, which) -> {
-                    BirdPaletteCatalog.Palette palette = palettes.get(which);
-                    BirdPaletteCatalog.select(this, palette);
-                    updatePaletteViews();
-                    BirdPaletteCatalog.play(this, palette);
-                    dialog.dismiss();
-                })
-                .setNegativeButton("Cancelar", null)
-                .show();
+    private void showPalettePicker() {
+        startActivity(new Intent(this, BirdSelectionActivity.class));
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        updatePaletteViews();
     }
 
     private void updatePaletteViews() {
