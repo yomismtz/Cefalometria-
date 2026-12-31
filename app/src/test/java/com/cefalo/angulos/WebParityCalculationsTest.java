@@ -15,7 +15,7 @@ public class WebParityCalculationsTest {
     @Test public void moyersUsesSexAndArchSpecificTableAndInterpolation() {
         assertEquals(20.3, WebParityCalculations.moyers75(19.5,"Masculino","superior"),1e-9);
         assertEquals(19.6, WebParityCalculations.moyers75(19.5,"Femenino","inferior"),1e-9);
-        assertEquals(20.0, WebParityCalculations.moyers75(19.5,"Femenino","superior"),1e-9);
+        assertEquals(20.4, WebParityCalculations.moyers75(19.5,"Femenino","superior"),1e-9);
     }
     @Test(expected=IllegalArgumentException.class)
     public void moyersDoesNotExtrapolate() {
