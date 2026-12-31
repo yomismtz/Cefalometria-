@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mainRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
@@ -18,7 +19,8 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="168dp"
+            android:id="@+id/paletteHero"
+            android:layout_height="204dp"
             android:orientation="vertical"
             android:gravity="center"
             android:background="@drawable/cover_hero"
@@ -27,9 +29,16 @@
             android:layout_marginBottom="14dp">
 
             <ImageView
+                android:id="@+id/imgPaletteBird"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:scaleType="fitCenter"
+                android:contentDescription="Ave de la paleta seleccionada" />
+
+            <ImageView
                 android:id="@+id/imgLogo"
-                android:layout_width="78dp"
-                android:layout_height="78dp"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
                 android:src="@drawable/ic_yomceph_foreground"
                 android:background="@drawable/cover_icon_circle"
                 android:padding="7dp"
@@ -59,6 +68,22 @@
                 android:includeFontPadding="false"
                 android:layout_marginTop="3dp" />
         </LinearLayout>
+
+        <TextView
+            android:id="@+id/btnPalette"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:textAlignment="center"
+            android:includeFontPadding="false"
+            android:text="🎨 CAMBIAR AVE Y PALETA"
+            android:textColor="@color/brand_teal"
+            android:textStyle="bold"
+            android:textSize="13sp"
+            android:clickable="true"
+            android:focusable="true"
+            android:elevation="2dp"
+            android:layout_marginBottom="12dp" />
 
         <TextView
             android:id="@+id/sectionLateral"
