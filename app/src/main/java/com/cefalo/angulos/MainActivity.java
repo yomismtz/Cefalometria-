@@ -74,7 +74,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
-    private void showPalettePicker() {
+    private void showPalettePicker() {\n        startActivity(new Intent(this, BirdSelectionActivity.class));\n        return;\n        /* legacy dialog retained temporarily for safe rollback */
         java.util.List<BirdPaletteCatalog.Palette> palettes = BirdPaletteCatalog.all(this);
         if (palettes.isEmpty()) {
             new AlertDialog.Builder(this)
