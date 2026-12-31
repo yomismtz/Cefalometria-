@@ -1,0 +1,1 @@
+Trigger build using setup-android with explicit platform packages.
