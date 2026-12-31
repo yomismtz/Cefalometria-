@@ -1,0 +1,1 @@
+Build request: compile Android APK with the 30 canonical bird-named assets from app/src/main/assets/personajes.
