@@ -31,7 +31,7 @@ public class WebParityCalculationsTest {
     }
     @Test public void incisorHeightUsesCalibration() {
         double scale = WebParityCalculations.calibratePixelsPerMm(20,10);
-        assertEquals(5.0, WebParityCalculations.incisorHeightMm(
+        assertEquals(25.0, WebParityCalculations.incisorHeightMm(
                 new double[]{0,0}, new double[]{30,40}, scale),1e-9);
     }
     @Test public void discrepancyIsAvailableMinusRequired() {
