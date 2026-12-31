@@ -3,7 +3,7 @@ name: Build YOM Análisis Radiográficos APK and Bundle
 on:
   workflow_dispatch:
   push:
-    branches: [ main, master, 'redesign/**', 'fix/**' ]
+    branches: [ main, master, 'redesign/**', 'fix/**', 'integration/**' ]
 
 permissions:
   contents: read
