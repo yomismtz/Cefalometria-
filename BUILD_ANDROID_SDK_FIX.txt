@@ -1,0 +1,1 @@
+Rebuild after replacing deprecated setup-android action with direct Android SDK setup.
