@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n    <uses-permission android:name="android.permission.INTERNET" />
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:allowBackup="false"
         android:fullBackupContent="@xml/backup_rules"
@@ -9,7 +10,8 @@
         android:supportsRtl="true"
         android:usesCleartextTraffic="false"
         android:theme="@style/AppTheme">
-        <activity android:name=".WebModulesActivity" android:exported="false" />\n        <activity android:name=".BirdSelectionActivity" android:exported="false" />
+        <activity android:name=".WebModulesActivity" android:exported="false" />
+        <activity android:name=".BirdSelectionActivity" android:exported="false" />
         <activity android:name=".SavedStudiesActivity" android:exported="false" />
         <activity android:name=".InfoActivity" android:exported="false" />
         <activity android:name=".AnalysisActivity" android:exported="false" />
