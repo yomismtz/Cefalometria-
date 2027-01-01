@@ -44,7 +44,8 @@ public class MainActivity extends AppCompatActivity {
         TextView btnStudies = findViewById(R.id.btnStudies);
         TextView btnInfo = findViewById(R.id.btnInfo);
         TextView btnTheme = findViewById(R.id.btnTheme);
-        TextView btnPalette = findViewById(R.id.btnPalette);\n        TextView btnWebModules = findViewById(R.id.btnWebModules);
+        TextView btnPalette = findViewById(R.id.btnPalette);
+        TextView btnWebModules = findViewById(R.id.btnWebModules);
 
         updateThemeButton(btnTheme);
         updatePaletteViews();
@@ -66,7 +67,8 @@ public class MainActivity extends AppCompatActivity {
         setSafeClick(btnStudies, v -> startActivity(new Intent(this, SavedStudiesActivity.class)));
         setSafeClick(btnInfo, v -> startActivity(new Intent(this, InfoActivity.class)));
         setSafeClick(btnTheme, v -> toggleTheme());
-        setSafeClick(btnPalette, v -> showPalettePicker());\n        setSafeClick(btnWebModules, v -> startActivity(new Intent(this, WebModulesActivity.class)));
+        setSafeClick(btnPalette, v -> showPalettePicker());
+        setSafeClick(btnWebModules, v -> startActivity(new Intent(this, WebModulesActivity.class)));
 
         // Wait until the window is attached before opening the first-run dialog.
         // This avoids BadToken-style launcher crashes on devices that attach slowly.
