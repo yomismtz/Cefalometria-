@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">YomCeph</string>
+    <string name="app_name">YomDental · Análisis Dentales</string>
     <string name="app_slogan">Traza. Mide. Aprende.</string>
 
     <string name="section_lateral">RADIOGRAFÍA LATERAL DE CRÁNEO</string>
@@ -36,12 +36,12 @@
     <string name="calculate_analysis">CALCULAR ANÁLISIS</string>
     <string name="landmarks_bar">PUNTOS</string>
 
-    <string name="cd_yomceph_icon">Icono de YomCeph</string>
+    <string name="cd_yomceph_icon">Icono de YomDental</string>
     <string name="cd_tooth_ruler">Diente con regla</string>
 
     <string name="info_privacy">INFORMACIÓN Y PRIVACIDAD</string>
     <string name="educational_disclaimer_title">Uso educativo</string>
-    <string name="educational_disclaimer">YomCeph es una herramienta educativa. No es un dispositivo médico y no diagnostica, trata, cura ni previene ninguna afección médica. Para asesoramiento, diagnóstico o tratamiento, consulte a un profesional sanitario cualificado.</string>
+    <string name="educational_disclaimer">YomDental Análisis Dentales es una herramienta educativa. No es un dispositivo médico y no diagnostica, trata, cura ni previene ninguna afección médica. Para asesoramiento, diagnóstico o tratamiento, consulte a un profesional sanitario cualificado.</string>
     <string name="understood">ENTENDIDO</string>
     <string name="more_info">MÁS INFORMACIÓN</string>
 
