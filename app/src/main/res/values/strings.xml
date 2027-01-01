@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">YomDental · Análisis Dentales</string>
-    <string name="app_slogan">Traza. Mide. Aprende.</string>\n    <string name="web_modules_title">🌐 ABRIR TODOS LOS MÓDULOS · VERSIÓN COMPLETA</string>
+    <string name="app_slogan">Traza. Mide. Aprende.</string>
+    <string name="web_modules_title">🌐 ABRIR TODOS LOS MÓDULOS · VERSIÓN COMPLETA</string>
 
     <string name="section_lateral">RADIOGRAFÍA LATERAL DE CRÁNEO</string>
     <string name="section_panoramic">RADIOGRAFÍA PANORÁMICA</string>
