@@ -1,0 +1,65 @@
+# Auditoría de paridad: Vercel → Android
+
+Fecha de auditoría: 2027-01-01
+
+## Fuentes de referencia
+
+- Versión web de referencia: `yomismtz/Yom_Dental_Analisis_Dentales_VERCEL`.
+- Rama desplegada en Vercel: `feature/hero-dentista-paleta-original`.
+- Commit desplegado: `90d893db2b3f41bfb0ce3aea0cfaa512cbb743d7` — “Add missing bird dentist characters to preview”.
+- Despliegue de producción consultado: estado `READY`, proyecto `yom-dental-analisis-dentales`.
+- Copia móvil: `yomismtz/YomDental_analisis_dentales_Version_mobil`.
+- Rama de trabajo móvil: `integration/web-parity-audit`.
+- Commit móvil auditado: `6bf349c80bff6e080558833029a82046451e6362`.
+
+La versión web es la referencia funcional. La aplicación Android debe conservar su identidad móvil, funcionar en pantallas estrechas y mantener el identificador de paquete existente `yom.Analisis`. No se modificó el repositorio web ni su despliegue de producción durante esta auditoría.
+
+## Comparación funcional
+
+| Área | Versión web de referencia | Estado móvil observado | Paridad |
+|---|---|---|---|
+| Inicio y navegación | SPA con seis módulos principales: cefalometría, fotografía, panorámica, modelos, edad e integración | Inicio nativo con accesos directos a análisis angulares y evaluaciones radiográficas | Parcial |
+| Aves y paletas | 30 paletas, ilustraciones, sonidos y personajes dentistas asociados | Catálogo local de 30 aves, logotipos, paletas y sonidos | Parcial: falta la presentación equivalente de personajes dentistas |
+| Cefalometría | Módulo React de trazado, puntos, medidas y calibración | Trazado nativo Steiner y otros catálogos cefalométricos | Parcial: requiere cotejo de puntos, fórmulas, resultados y exportación |
+| Análisis fotográfico | Nueve modalidades fotográficas con puntos, criterios visuales y reportes | No se encontró un módulo fotográfico equivalente en el inicio ni en las actividades nativas | Pendiente |
+| Panorámica | Revisión sistemática y Levandoski | Revisión panorámica y Levandoski | Parcial: falta cotejar el formulario sistemático completo |
+| Modelos dentales | Little, Moyers, Tanaka-Johnston, Carey y relaciones intermaxilares | No se encontró un módulo de modelos equivalente | Pendiente |
+| Edad y maduración | Módulo de edad con Nolla, Demirjian, CVM, Greulich y Pyle y Fishman | Evaluaciones nativas Nolla y CVM | Parcial |
+| Informe integrado | Integra análisis disponibles y genera expediente académico | Exportaciones por estudio; no se encontró un flujo integrado equivalente | Pendiente |
+| Estudios guardados | Exportación y gestión de resultados del cliente web | Lista local de estudios guardados y persistencia en el dispositivo | Parcial: falta unificar formatos y módulos |
+| Trabajo sin conexión | El cliente web tiene recursos locales y pruebas de caché/offline | Recursos Android empaquetados y catálogos de aves offline | Parcial: falta validar todos los módulos y flujos sin red |
+
+## Hallazgos técnicos
+
+1. El cliente Android actual es una aplicación nativa Java. No es todavía una copia empaquetada del cliente React/Vite que está desplegado en Vercel.
+2. La pantalla de inicio móvil expone Steiner, postura cráneo-cervical, vía aérea, Tweed, Powell, CVM, Levandoski, Nolla, reabsorción y revisión panorámica. Estos accesos no equivalen por sí solos a los seis módulos de la web.
+3. El catálogo móvil de aves declara soporte offline para 30 paletas con ilustración, logotipo y sonido.
+4. El cliente web asocia las paletas con ilustraciones de personajes dentistas. La pantalla nativa móvil observada muestra ave y logotipo, pero no una experiencia equivalente de personaje.
+5. El identificador Android configurado es `yom.Analisis`. Debe preservarse para no convertir la adaptación en una aplicación distinta en Google Play.
+6. El flujo Android actual genera una fuente de liberación versionada antes de compilar. La versión base de Gradle no refleja por sí sola la versión final generada por CI; el manifiesto de compilación y el artefacto son la referencia de esa ejecución.
+
+## Compilación Android verificada
+
+- Workflow: `Build YomDental Análisis Dentales APK and Bundle`.
+- Run: `53094661437`.
+- Commit: `6bf349c80bff6e080558833029a82046451e6362`.
+- Rama: `integration/web-parity-audit`.
+- Resultado: éxito.
+- Pasos completados: generación/verificación de fuente, pruebas unitarias, Android lint, compilación APK, instalación y arranque en emulador, compilación AAB y carga de artefactos.
+- Versión generada: `1.34 (35)`.
+- Artefacto APK de prueba: `YomDental-Analisis-Dentales-Test-APK-v1.34-35`.
+- El APK generado es de depuración/prueba; no debe confundirse con un APK firmado para distribución ni con un AAB listo para publicar.
+
+## Orden de trabajo recomendado
+
+1. Mantener intacto el repositorio web y trabajar solo en ramas del repositorio móvil.
+2. Definir una estrategia de integración que reutilice el cliente web como fuente funcional sin cambiar el identificador Android `yom.Analisis` ni perder los flujos nativos que aún no tengan equivalente web.
+3. Completar y validar la experiencia móvil de fotografía, modelos e informe integrado.
+4. Alinear los formularios de panorámica y edad con las funciones de la web.
+5. Unificar el catálogo de aves, personajes dentistas, paletas y sonidos.
+6. Validar orientación vertical/horizontal, pantallas estrechas, selección de imágenes/cámara, persistencia local, exportaciones y funcionamiento offline.
+7. Generar un APK de prueba y verificar su instalación/arranque antes de considerar una compilación de distribución.
+
+## Límite de esta auditoría
+
+Esta auditoría identifica diferencias de alcance y no declara paridad completa. No se modificó la rama de producción web, no se publicó un nuevo despliegue de Vercel y no se cambió el identificador de paquete Android.
