@@ -1,59 +1,40 @@
-# Guía de declaraciones de Google Play — YomCeph
+# Declaraciones de seguridad de datos — Google Play
 
-Actualizado: 9 de septiembre de 2026.
+**Aplicación:** YomDental · Análisis Dentales  
+**Application ID:** `yom.Analisis`  
+**Actualización:** 1 de enero de 2027
 
-Este archivo resume cómo contestar Play Console **solo mientras el comportamiento técnico de la app siga siendo el actual**. Debe revisarse antes de cada publicación.
+Este documento es una guía de revisión técnica, no una respuesta automática para Play Console. Las respuestas finales deben verificarse contra el APK/AAB exacto que se publique y contra las prácticas vigentes del sitio web integrado.
 
-## Seguridad de los datos
+## Cambios relevantes de la versión híbrida
 
-Estado técnico actual:
-- no existe permiso INTERNET;
-- no hay anuncios;
-- no hay analítica;
-- no hay cuentas;
-- no hay SDK de crash reporting que transmita telemetría;
-- radiografías, datos del estudio y resultados se guardan localmente;
-- el usuario puede exportar o compartir archivos mediante una acción iniciada por él.
+- La app declara permiso `INTERNET`.
+- Incluye un WebView que carga `https://yom-dental-analisis-dentales.vercel.app/`.
+- El WebView habilita JavaScript y almacenamiento DOM.
+- El usuario puede seleccionar archivos desde el dispositivo para utilizarlos en módulos web.
+- El WebView admite descargas de archivos e informes generados por el sitio.
+- Los módulos nativos mantienen funciones de procesamiento y almacenamiento local.
+- Los estudios nativos y web no están unificados automáticamente.
 
-### Borrador de respuesta
-Para la pregunta sobre si la aplicación recopila o comparte datos fuera del dispositivo, la respuesta prevista es **No**, porque la versión actual procesa los datos localmente y no los transmite automáticamente fuera del dispositivo.
+## Consecuencias para las declaraciones
 
-La acción de exportar o compartir un archivo debe seguir describiéndose claramente en la política de privacidad.
+No reutilizar respuestas anteriores que afirmaban que la aplicación no tenía permiso de internet o que ningún dato podía salir del dispositivo.
 
-No reutilice esta respuesta si se incorpora cualquier SDK o función que envíe datos fuera del dispositivo.
+El servicio web recibe solicitudes de red para cargar páginas y recursos. Los datos introducidos o archivos seleccionados dentro del WebView pueden estar sujetos al procesamiento del sitio web y de su proveedor de alojamiento. Antes de declarar si se recopilan, comparten o transmiten datos personales, revisar el código desplegado, los registros y las políticas de los proveedores.
 
-## Datos personales y de salud que la app puede procesar localmente
-- imágenes/radiografías;
-- nombre o identificador de paciente introducido por el usuario;
-- edad;
-- sexo;
-- puntos anatómicos;
-- mediciones cefalométricas;
-- calibración;
-- nombre del estudio.
+Las categorías potencialmente implicadas incluyen:
+- fotos e imágenes (incluidas radiografías);
+- información de salud o datos relacionados con análisis odontológicos;
+- identificadores o datos introducidos en formularios;
+- datos técnicos de conexión y uso del servicio web.
 
-Aunque el tratamiento sea local, la política de privacidad debe explicarlo porque se trata de información potencialmente personal o sensible.
+## Verificación obligatoria antes de publicar
 
-## Declaración de aplicaciones de salud
+1. Auditar la versión web desplegada y sus dependencias de terceros.
+2. Confirmar si imágenes o datos de pacientes se procesan exclusivamente en el cliente o se envían a servicios remotos.
+3. Revisar registros y retención del proveedor de alojamiento.
+4. Verificar permisos y comportamiento del WebView en el APK/AAB final.
+5. Completar Data Safety y las declaraciones de salud con base en evidencia de la versión exacta.
+6. Publicar una política de privacidad accesible y coherente con las prácticas reales.
 
-YomCeph ofrece funciones relacionadas con salud bucal y análisis cefalométrico. No debe declararse como una app sin funciones de salud.
-
-La ficha y la aplicación deben mantener este aviso:
-
-> YomCeph no es un dispositivo médico y no diagnostica, trata, cura ni previene ninguna afección médica. Para asesoramiento, diagnóstico o tratamiento médico u odontológico, consulte a un profesional sanitario cualificado.
-
-Si en el futuro la app se comercializa para diagnóstico, decisión clínica, tratamiento o como dispositivo médico, detener la publicación hasta revisar los requisitos regulatorios y de Google Play aplicables.
-
-## Revisión obligatoria antes de cada versión
-
-Volver a evaluar esta guía si se añade cualquiera de los siguientes elementos:
-- Firebase Analytics, Crashlytics u otra telemetría;
-- publicidad;
-- inicio de sesión;
-- sincronización en la nube;
-- copias de seguridad externas;
-- APIs remotas;
-- Health Connect;
-- almacenamiento o procesamiento en servidores;
-- envío automático de informes;
-- IA que procese radiografías en un servicio externo.
+**No declarar “no se recopilan ni comparten datos” sin una auditoría que lo confirme.**
