@@ -161,7 +161,8 @@ public class WebModulesActivity extends AppCompatActivity {
             try {
                 DownloadManager.Request request = new DownloadManager.Request(Uri.parse(url));
                 request.setMimeType(mimeType);
-                String cookie = CookieManager.getInstance().getCookie(url);\n                if (cookie != null && !cookie.isEmpty()) request.addRequestHeader("Cookie", cookie);
+                String cookie = CookieManager.getInstance().getCookie(url);
+                if (cookie != null && !cookie.isEmpty()) request.addRequestHeader("Cookie", cookie);
                 request.setTitle("Descarga YomDental");
                 request.setDescription("Guardando archivo de análisis");
                 request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
