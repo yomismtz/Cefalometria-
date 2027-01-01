@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">YomCeph</string>
     <string name="app_slogan">Trace. Measure. Learn.</string>
+    <string name="web_modules_title">🌐 OPEN ALL MODULES · FULL VERSION</string>
     <string name="analysis_steiner">CEPHALOMETRIC ANALYSIS</string>
     <string name="analysis_vertebral">CRANIOCERVICAL POSTURE</string>
     <string name="analysis_powell">FACIAL PROFILE</string>
