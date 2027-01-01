@@ -87,6 +87,24 @@
                 android:layout_marginBottom="12dp" />
 
             <TextView
+                android:id="@+id/btnWebModules"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:gravity="center"
+                android:textAlignment="center"
+                android:includeFontPadding="false"
+                android:background="@drawable/button_primary_centered"
+                android:text="@string/web_modules_title"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:textSize="13sp"
+                android:maxLines="2"
+                android:clickable="true"
+                android:focusable="true"
+                android:elevation="3dp"
+                android:layout_marginBottom="14dp" />
+
+            <TextView
                 android:id="@+id/btnSteiner"
                 android:layout_width="match_parent"
                 android:layout_height="58dp"
