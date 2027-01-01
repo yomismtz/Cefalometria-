@@ -1,41 +1,34 @@
-# Ficha sugerida de Google Play — YomCeph
+# Ficha sugerida de Google Play — YomDental · Análisis Dentales
 
 ## Nombre
-YomCeph
+YomDental · Análisis Dentales
 
-## Application ID previsto
-`com.yomceph.app`
+## Application ID
+`yom.Analisis`
 
 ## Descripción corta
-Cefalometría educativa para marcar puntos, medir y practicar análisis.
+Herramientas educativas de análisis odontológico, radiográfico y cefalométrico.
 
 ## Descripción completa
-YomCeph es una herramienta educativa diseñada para estudiantes que practican análisis cefalométricos de forma visual.
+YomDental reúne herramientas educativas para explorar y analizar estudios odontológicos y radiográficos desde Android.
 
-Permite abrir una radiografía, colocar puntos anatómicos, calcular mediciones angulares y lineales, calibrar cuando se requieren milímetros, revisar referencias cefalométricas y guardar estudios localmente en el dispositivo.
+La aplicación combina módulos nativos con acceso a módulos web completos mediante conexión a internet. Incluye herramientas de análisis cefalométrico y evaluaciones radiográficas en Android, además de acceso web a análisis fotográficos, panorámicos, modelos dentales, edad y maduración, e informe integrado.
 
-Incluye análisis de Steiner, Vertebral/Rocabado, Powell, Tweed, Levandoski y vía aérea.
+Funciones:
+- herramientas nativas de trazado y medición cefalométrica;
+- evaluaciones radiográficas disponibles en la edición Android;
+- selección de imágenes y archivos;
+- acceso a módulos web de fotografía, panorámica, modelos dentales y edad;
+- acceso al flujo de informe integrado disponible en la versión web;
+- catálogo de aves, paletas y sonidos en la experiencia nativa;
+- guardado y exportación según las funciones de cada módulo.
 
-Funciones principales:
-- colocación guiada de puntos;
-- lupa de precisión;
-- corrección y bloqueo de puntos;
-- calibración para medidas lineales;
-- resultados con referencias cefalométricas;
-- guardado local de estudios;
-- exportación de radiografía anotada e informe;
-- funcionamiento sin cuenta, anuncios ni analítica;
-- procesamiento de los estudios en el dispositivo.
+**Conexión a internet:** los módulos web requieren conexión y pueden depender de la disponibilidad del servicio web. Los estudios nativos y web no se sincronizan automáticamente.
 
-**Aviso importante:** YomCeph no es un dispositivo médico y no diagnostica, trata, cura ni previene ninguna afección médica. Es una herramienta educativa. Para asesoramiento, diagnóstico o tratamiento médico u odontológico, consulte a un profesional sanitario cualificado.
+**Aviso importante:** YomDental es una herramienta educativa y no es un dispositivo médico. No diagnostica, trata, cura ni previene ninguna afección. No sustituye la valoración de un profesional sanitario cualificado.
 
 ## Categoría sugerida
-Educación
+Educación (confirmar en Play Console según las funciones publicadas).
 
-## Público sugerido
-Estudiantes universitarios y adultos en formación odontológica/ortodóncica.
-
-## Política de privacidad durante el desarrollo
-https://github.com/yomismtz/-ngulos-cefalometricos/blob/main/PRIVACY_POLICY.md
-
-Antes de producción, comprobar que la URL usada en Play Console cumple los requisitos vigentes de Google Play para políticas de privacidad.
+## Política de privacidad
+La URL pública debe apuntar a la política correspondiente a la aplicación híbrida y a la versión que realmente se publique.
