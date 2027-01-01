@@ -1,77 +1,67 @@
-# Política de privacidad de YOM Análisis Radiográficos
+# Política de privacidad — YomDental · Análisis Dentales
 
-**Última actualización: 11 de septiembre de 2026**
+**Última actualización: 1 de enero de 2027**
 
-YOM Análisis Radiográficos es una aplicación para apoyar el análisis y la formación en estudios radiográficos odontológicos y cefalométricos. Su identificador de aplicación para Google Play es `yom.Analisis`.
+Esta política describe el funcionamiento conocido de la aplicación Android YomDental · Análisis Dentales (`yom.Analisis`), incluidas sus funciones nativas y el acceso a módulos web mediante WebView.
 
-## Responsable y contacto
+## 1. Responsable y contacto
 
-El proyecto se mantiene en el repositorio público:
+El código y la documentación de la aplicación móvil se mantienen en:
 
-https://github.com/yomismtz/Cefalometria-
+https://github.com/yomismtz/YomDental_analisis_dentales_Version_mobil
 
-Para consultas relacionadas con privacidad puede utilizar el sistema público de incidencias del proyecto:
+Para consultas o solicitudes relacionadas con esta política puede abrirse una incidencia pública en:
 
-https://github.com/yomismtz/Cefalometria-/issues
+https://github.com/yomismtz/YomDental_analisis_dentales_Version_mobil/issues
 
-Los datos de contacto del desarrollador también estarán disponibles en la ficha oficial de Google Play.
+## 2. Datos que puede manejar la aplicación
 
-## Información utilizada por la aplicación
+Según los módulos utilizados, el usuario puede seleccionar o introducir:
+- radiografías, fotografías odontológicas y otras imágenes;
+- nombre o identificador de un estudio;
+- identificadores opcionales de paciente;
+- edad u otros datos requeridos por un análisis;
+- puntos anatómicos, referencias, calibraciones y mediciones;
+- observaciones, informes y resultados derivados.
 
-La aplicación puede trabajar con información que el usuario selecciona o introduce directamente, por ejemplo:
+Las imágenes y los datos asociados pueden contener información personal o relacionada con la salud.
 
-- radiografías u otras imágenes utilizadas para el análisis;
-- nombre del estudio;
-- identificador o pseudónimo opcional del paciente;
-- edad y sexo cuando sean necesarios para determinados análisis;
-- puntos y referencias anatómicas marcados por el usuario;
-- datos de calibración;
-- mediciones, observaciones y resultados generados por la aplicación.
+## 3. Funciones nativas y almacenamiento local
 
-Por su naturaleza, una radiografía y determinados datos asociados pueden constituir información personal o información relacionada con la salud.
+Los módulos nativos procesan los estudios que el usuario abre en el dispositivo y pueden guardar estudios y resultados localmente. La conservación y eliminación de esos registros depende de las funciones de almacenamiento de la aplicación y de las acciones del usuario.
 
-## Finalidad del tratamiento
+El usuario debe proteger el dispositivo y evitar guardar información identificable cuando no cuente con autorización para ello.
 
-La información se utiliza exclusivamente para ejecutar las funciones solicitadas por el usuario dentro de la aplicación, incluyendo visualizar radiografías, realizar trazados y evaluaciones, calcular mediciones, guardar estudios localmente, revisarlos, eliminarlos y exportar resultados.
+## 4. Conexión a módulos web
 
-## Almacenamiento y transmisión
+La aplicación incluye una pantalla WebView que carga:
 
-En la versión actual, los estudios y sus datos se procesan y almacenan localmente en el dispositivo.
+https://yom-dental-analisis-dentales.vercel.app/
 
-YOM Análisis Radiográficos:
+Esta pantalla requiere conexión a internet y se comunica con el sitio web para cargar sus páginas, recursos y funciones. Como en cualquier conexión web, el servicio que aloja el sitio puede recibir datos técnicos de la solicitud, como dirección IP, información del navegador/WebView, fecha, hora y recursos solicitados, de acuerdo con la configuración del proveedor de alojamiento y sus políticas.
 
-- no requiere crear una cuenta;
-- no contiene publicidad;
-- no utiliza servicios de analítica del desarrollador;
-- no incluye telemetría del desarrollador;
-- no solicita el permiso `INTERNET`;
-- no envía automáticamente radiografías, datos personales ni resultados a servidores del desarrollador;
-- mantiene desactivadas las copias de seguridad de los datos privados de la aplicación.
+Cuando el usuario selecciona imágenes, introduce información o genera informes dentro de los módulos web, el tratamiento de esos datos depende del código y del servicio web cargado. No se debe asumir que la información utilizada en WebView permanece exclusivamente en el dispositivo. Antes de introducir datos identificables de pacientes, el usuario debe revisar las condiciones y la política de privacidad vigentes del servicio web y contar con las autorizaciones correspondientes.
 
-## Exportación y compartición
+La integración actual no unifica automáticamente los estudios guardados en los módulos nativos con los estudios del sitio web.
 
-El usuario puede decidir exportar imágenes, informes u otros resultados y compartirlos mediante aplicaciones o servicios instalados en su dispositivo. Esta acción se produce únicamente cuando el usuario la inicia expresamente.
+## 5. Archivos, exportación y compartición
 
-Una vez que un archivo se comparte con otra aplicación o servicio elegido por el usuario, el tratamiento posterior de ese archivo depende de dicho tercero y de sus propias políticas de privacidad.
+La aplicación puede permitir seleccionar archivos desde el sistema Android y guardar archivos exportados. La selección y exportación se inician por el usuario. Si el usuario comparte un archivo con otra aplicación o servicio, el tratamiento posterior se rige por las políticas de ese tercero.
 
-## Conservación y eliminación
+## 6. Finalidades y control
 
-Los estudios permanecen en el dispositivo hasta que el usuario los elimina desde la aplicación, borra los datos de la aplicación o desinstala la aplicación.
+Los datos se utilizan para ejecutar las funciones de análisis, trazado, medición, visualización, guardado y exportación solicitadas por el usuario. El usuario puede eliminar los estudios almacenados localmente mediante las funciones disponibles, borrar los datos de la aplicación o desinstalarla. Los archivos exportados fuera de la app deben eliminarse desde el destino correspondiente.
 
-La versión actual no conserva una copia remota de los estudios en servidores del desarrollador.
+## 7. Seguridad y responsabilidad del usuario
 
-## Seguridad y uso responsable
+Se recomienda utilizar imágenes anonimizadas para docencia, demostraciones y pruebas. El usuario es responsable de contar con las autorizaciones y bases legales necesarias para introducir, almacenar o compartir información de pacientes. Ningún dispositivo, red o servicio puede garantizar seguridad absoluta.
 
-Se recomienda utilizar radiografías anonimizadas o información para la que exista autorización adecuada. El usuario es responsable de contar con las autorizaciones necesarias antes de introducir, conservar, exportar o compartir información identificable de pacientes.
+## 8. Público previsto y aviso sanitario
 
-## Público previsto
+La aplicación está orientada a estudiantes universitarios, odontólogos y adultos en formación o práctica odontológica; no está diseñada específicamente para niños.
 
-La aplicación está orientada principalmente a estudiantes universitarios, odontólogos y otros adultos en formación o práctica odontológica. No está diseñada específicamente para niños.
+YomDental es una herramienta educativa y de apoyo al análisis. No es un dispositivo médico y no diagnostica, trata, cura ni previene ninguna afección. Sus resultados deben ser revisados por un profesional cualificado y no sustituyen el juicio clínico.
 
-## Aviso sanitario
+## 9. Cambios
 
-YOM Análisis Radiográficos no sustituye la valoración profesional ni debe utilizarse como único fundamento para un diagnóstico o tratamiento. Las mediciones y evaluaciones generadas deben ser interpretadas por personal cualificado y dentro del contexto clínico correspondiente.
-
-## Cambios en esta política
-
-Esta política se actualizará si cambian las funciones de la aplicación o sus prácticas de tratamiento de datos. Si en el futuro se añaden servicios en la nube, cuentas, analítica, publicidad, sincronización, telemetría u otros servicios que transmitan datos fuera del dispositivo, esta política y las declaraciones de Google Play deberán actualizarse antes de publicar dicha versión.
+Esta política debe actualizarse cuando cambien las funciones, el sitio web integrado, los proveedores, los permisos o las prácticas de tratamiento de datos. La política y las declaraciones de Google Play deben reflejar siempre el comportamiento real de la versión distribuida.
