@@ -5,10 +5,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 
 import android.content.Intent;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.TextView;
+import android.widget.ImageView;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -42,8 +44,11 @@ public class MainActivity extends AppCompatActivity {
         TextView btnStudies = findViewById(R.id.btnStudies);
         TextView btnInfo = findViewById(R.id.btnInfo);
         TextView btnTheme = findViewById(R.id.btnTheme);
+        TextView btnPalette = findViewById(R.id.btnPalette);
+        TextView btnWebModules = findViewById(R.id.btnWebModules);
 
         updateThemeButton(btnTheme);
+        updatePaletteViews();
 
         // Every launcher binding is null-safe. This prevents a layout/resource
         // variant from closing the app merely because one optional control is absent.
@@ -62,10 +67,64 @@ public class MainActivity extends AppCompatActivity {
         setSafeClick(btnStudies, v -> startActivity(new Intent(this, SavedStudiesActivity.class)));
         setSafeClick(btnInfo, v -> startActivity(new Intent(this, InfoActivity.class)));
         setSafeClick(btnTheme, v -> toggleTheme());
+        setSafeClick(btnPalette, v -> showPalettePicker());
+        setSafeClick(btnWebModules, v -> startActivity(new Intent(this, WebModulesActivity.class)));
 
         // Wait until the window is attached before opening the first-run dialog.
         // This avoids BadToken-style launcher crashes on devices that attach slowly.
         getWindow().getDecorView().post(this::showEducationalDisclaimerOnce);
+    }
+
+
+    private void showPalettePicker() {
+        startActivity(new Intent(this, BirdSelectionActivity.class));
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        updatePaletteViews();
+    }
+
+    private void updatePaletteViews() {
+        BirdPaletteCatalog.Palette palette = BirdPaletteCatalog.selected(this);
+        if (palette == null) return;
+
+        ImageView logo = findViewById(R.id.imgLogo);
+        ImageView bird = findViewById(R.id.imgPaletteBird);
+        if (logo != null) {
+            logo.setImageResource(palette.logoDrawable);
+            logo.setContentDescription("Logotipo Yom Dental · " + palette.name);
+        }
+        if (bird != null) {
+            bird.setImageResource(palette.birdDrawable);
+            bird.setContentDescription("Ave seleccionada · " + palette.name);
+        }
+
+        android.widget.ScrollView root = findViewById(R.id.mainRoot);
+        if (root != null) root.setBackgroundColor(palette.color("background", 0xFFF4F4F4));
+        TextView lateral = findViewById(R.id.sectionLateral);
+        TextView panoramic = findViewById(R.id.sectionPanoramic);
+        if (lateral != null) lateral.setTextColor(palette.color("primary", 0xFF356B72));
+        if (panoramic != null) panoramic.setTextColor(palette.color("accent", 0xFFD99A72));
+
+        TextView choose = findViewById(R.id.btnPalette);
+        if (choose != null) {
+            choose.setText("🎨 " + palette.name + " · CAMBIAR PALETA");
+            choose.setTextColor(palette.color("primary", 0xFF356B72));
+            GradientDrawable background = new GradientDrawable();
+            background.setColor(palette.color("surface", 0xFFFFFFFF));
+            background.setCornerRadius(18f * getResources().getDisplayMetrics().density);
+            background.setStroke((int) (1.5f * getResources().getDisplayMetrics().density),
+                    palette.color("border", 0xFF8CA7A2));
+            choose.setBackground(background);
+        }
+        View hero = findViewById(R.id.paletteHero);
+        if (hero != null) {
+            android.content.res.ColorStateList tint =
+                    android.content.res.ColorStateList.valueOf(palette.color("primary", 0xFF356B72));
+            hero.setBackgroundTintList(tint);
+        }
     }
 
     private void setSafeClick(View view, View.OnClickListener listener) {

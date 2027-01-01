@@ -1,9 +1,9 @@
-name: Build YOM Análisis Radiográficos APK and Bundle
+name: Build YomDental Análisis Dentales APK and Bundle
 
 on:
   workflow_dispatch:
   push:
-    branches: [ main, master, 'redesign/**', 'fix/**' ]
+    branches: [ main, master, 'redesign/**', 'fix/**', 'integration/**' ]
 
 permissions:
   contents: read
@@ -73,6 +73,9 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+          accept-android-sdk-licenses: true
 
       - name: Install Android 16 SDK
         run: sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "platform-tools"
@@ -128,19 +131,19 @@ jobs:
 
       - name: Rename artifacts
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk "YOM-Analisis-Radiograficos-v${{ steps.app_version.outputs.name }}-${{ steps.app_version.outputs.code }}-test.apk"
-          cp app/build/outputs/bundle/release/app-release.aab "YOM-Analisis-Radiograficos-v${{ steps.app_version.outputs.name }}-${{ steps.app_version.outputs.code }}-unsigned.aab"
+          cp app/build/outputs/apk/debug/app-debug.apk "YomDental-Analisis-Dentales-v${{ steps.app_version.outputs.name }}-${{ steps.app_version.outputs.code }}-test.apk"
+          cp app/build/outputs/bundle/release/app-release.aab "YomDental-Analisis-Dentales-v${{ steps.app_version.outputs.name }}-${{ steps.app_version.outputs.code }}-unsigned.aab"
 
       - name: Upload test APK
         uses: actions/upload-artifact@v4
         with:
-          name: YOM-Analisis-Radiograficos-Test-APK-v${{ steps.app_version.outputs.name }}-${{ steps.app_version.outputs.code }}
-          path: YOM-Analisis-Radiograficos-v${{ steps.app_version.outputs.name }}-${{ steps.app_version.outputs.code }}-test.apk
+          name: YomDental-Analisis-Dentales-Test-APK-v${{ steps.app_version.outputs.name }}-${{ steps.app_version.outputs.code }}
+          path: YomDental-Analisis-Dentales-v${{ steps.app_version.outputs.name }}-${{ steps.app_version.outputs.code }}-test.apk
           if-no-files-found: error
 
       - name: Upload unsigned App Bundle
         uses: actions/upload-artifact@v4
         with:
-          name: YOM-Analisis-Radiograficos-Unsigned-AAB-v${{ steps.app_version.outputs.name }}-${{ steps.app_version.outputs.code }}
-          path: YOM-Analisis-Radiograficos-v${{ steps.app_version.outputs.name }}-${{ steps.app_version.outputs.code }}-unsigned.aab
+          name: YomDental-Analisis-Dentales-Unsigned-AAB-v${{ steps.app_version.outputs.name }}-${{ steps.app_version.outputs.code }}
+          path: YomDental-Analisis-Dentales-v${{ steps.app_version.outputs.name }}-${{ steps.app_version.outputs.code }}-unsigned.aab
           if-no-files-found: error
