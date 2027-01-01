@@ -29,7 +29,6 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.io.OutputStream;
-import java.util.Base64;
 
 public class WebModulesActivity extends AppCompatActivity {
     private static final String WEB_URL = "https://yom-dental-analisis-dentales.vercel.app/";
@@ -162,7 +161,7 @@ public class WebModulesActivity extends AppCompatActivity {
             try {
                 DownloadManager.Request request = new DownloadManager.Request(Uri.parse(url));
                 request.setMimeType(mimeType);
-                request.addRequestHeader("Cookie", CookieManager.getInstance().getCookie(url));
+                String cookie = CookieManager.getInstance().getCookie(url);\n                if (cookie != null && !cookie.isEmpty()) request.addRequestHeader("Cookie", cookie);
                 request.setTitle("Descarga YomDental");
                 request.setDescription("Guardando archivo de análisis");
                 request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
@@ -224,11 +223,7 @@ public class WebModulesActivity extends AppCompatActivity {
             runOnUiThread(() -> {
                 try {
                     byte[] bytes;
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        bytes = Base64.getDecoder().decode(base64);
-                    } else {
-                        bytes = android.util.Base64.decode(base64, android.util.Base64.DEFAULT);
-                    }
+                    bytes = android.util.Base64.decode(base64, android.util.Base64.DEFAULT);
                     String safeName = fileName == null ? "reporte-yomdental.pdf"
                             : fileName.replaceAll("[\\\\/:*?\"<>|]", "_");
                     String type = mimeType == null || mimeType.isEmpty()
