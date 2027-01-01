@@ -35,20 +35,16 @@ La versión web es la referencia funcional. La aplicación Android debe conserva
 2. La pantalla de inicio móvil expone Steiner, postura cráneo-cervical, vía aérea, Tweed, Powell, CVM, Levandoski, Nolla, reabsorción y revisión panorámica. Estos accesos no equivalen por sí solos a los seis módulos de la web.
 3. El catálogo móvil de aves declara soporte offline para 30 paletas con ilustración, logotipo y sonido.
 4. El cliente web asocia las paletas con ilustraciones de personajes dentistas. La pantalla nativa móvil observada muestra ave y logotipo, pero no una experiencia equivalente de personaje.
-5. El identificador Android configurado es `yom.Analisis`. Debe preservarse para no convertir la adaptación en una aplicación distinta en Google Play.
+5. El identificador Android configurado es `yom.Analisis`. Debe preservarse para no convertir la adaptación en una aplicación distinta en Google Play. La app declara `INTERNET` y carga el sitio de referencia en WebView; por ello la política de privacidad y las declaraciones de Play Console ya no pueden afirmar que no existe conectividad o que todos los datos permanecen siempre en el dispositivo.
 6. El flujo Android actual genera una fuente de liberación versionada antes de compilar. La versión base de Gradle no refleja por sí sola la versión final generada por CI; el manifiesto de compilación y el artefacto son la referencia de esa ejecución.
 
-## Compilación Android verificada
+## Compilación Android de la integración WebView
 
-- Workflow: `Build YomDental Análisis Dentales APK and Bundle`.
-- Run: `53094661437`.
-- Commit: `6bf349c80bff6e080558833029a82046451e6362`.
-- Rama: `integration/web-parity-audit`.
-- Resultado: éxito.
-- Pasos completados: generación/verificación de fuente, pruebas unitarias, Android lint, compilación APK, instalación y arranque en emulador, compilación AAB y carga de artefactos.
-- Versión generada: `1.34 (35)`.
-- Artefacto APK de prueba: `YomDental-Analisis-Dentales-Test-APK-v1.34-35`.
-- El APK generado es de depuración/prueba; no debe confundirse con un APK firmado para distribución ni con un AAB listo para publicar.
+- La compilación previa `53094661437` corresponde al commit base `6bf349c80bff6e080558833029a82046451e6362`; no contiene la integración WebView y no debe entregarse como APK de esta versión.
+- La primera compilación con WebView (`53096848435`, commit `e33b99a...`) falló en `MainActivity.java` por dos secuencias `\\n` literales insertadas en el código Java.
+- Se corrigieron ambas líneas en `MainActivity.java` y se actualizó la documentación, privacidad y términos para describir correctamente la integración híbrida.
+- La compilación de la versión corregida debe verificarse mediante el workflow más reciente de la rama `integration/web-parity-audit`. No se declara APK disponible hasta que pruebas unitarias, lint, build APK, verificación de arranque en emulador y carga del artefacto terminen correctamente.
+- Los APK de prueba de CI no son APK firmados para distribución en Google Play.
 
 ## Orden de trabajo recomendado
 
