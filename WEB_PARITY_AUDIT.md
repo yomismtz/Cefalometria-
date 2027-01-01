@@ -19,17 +19,17 @@ La versión web es la referencia funcional. La aplicación Android debe conserva
 | Área | Versión web de referencia | Estado móvil observado | Paridad |
 |---|---|---|---|
 | Inicio y navegación | SPA con seis módulos principales: cefalometría, fotografía, panorámica, modelos, edad e integración | Inicio nativo con accesos directos a análisis angulares y evaluaciones radiográficas | Parcial |
-| Aves y paletas | 30 paletas, ilustraciones, sonidos y personajes dentistas asociados | Catálogo local de 30 aves, logotipos, paletas y sonidos | Parcial: falta la presentación equivalente de personajes dentistas |
+| Aves y paletas | 30 paletas, ilustraciones, sonidos y personajes dentistas asociados | Catálogo nativo de aves/paletas/sonidos más pantalla web con personajes dentistas | Acceso a ambas experiencias; selección de paleta aún no sincronizada entre capas |
 | Cefalometría | Módulo React de trazado, puntos, medidas y calibración | Trazado nativo Steiner y otros catálogos cefalométricos | Parcial: requiere cotejo de puntos, fórmulas, resultados y exportación |
-| Análisis fotográfico | Nueve modalidades fotográficas con puntos, criterios visuales y reportes | No se encontró un módulo fotográfico equivalente en el inicio ni en las actividades nativas | Pendiente |
-| Panorámica | Revisión sistemática y Levandoski | Revisión panorámica y Levandoski | Parcial: falta cotejar el formulario sistemático completo |
-| Modelos dentales | Little, Moyers, Tanaka-Johnston, Carey y relaciones intermaxilares | No se encontró un módulo de modelos equivalente | Pendiente |
-| Edad y maduración | Módulo de edad con Nolla, Demirjian, CVM, Greulich y Pyle y Fishman | Evaluaciones nativas Nolla y CVM | Parcial |
+| Análisis fotográfico | Nueve modalidades fotográficas con puntos, criterios visuales y reportes | Disponible dentro de la pantalla WebView que carga la aplicación web de Vercel | Acceso funcional online; no es módulo nativo ni offline |
+| Panorámica | Revisión sistemática y Levandoski | Módulos completos accesibles por WebView; Levandoski y revisión nativa se conservan | Acceso web online; cotejo nativo pendiente |
+| Modelos dentales | Little, Moyers, Tanaka-Johnston, Carey y relaciones intermaxilares | Disponible dentro de la pantalla WebView de Vercel | Acceso funcional online; no es módulo nativo ni offline |
+| Edad y maduración | Módulo de edad con Nolla, Demirjian, CVM, Greulich y Pyle y Fishman | Módulo web completo accesible por WebView; Nolla y CVM nativos se conservan | Acceso web online; integración de resultados nativos pendiente |
 | Informe integrado | Integra análisis disponibles y genera expediente académico | Exportaciones por estudio; no se encontró un flujo integrado equivalente | Pendiente |
 | Estudios guardados | Exportación y gestión de resultados del cliente web | Lista local de estudios guardados y persistencia en el dispositivo | Parcial: falta unificar formatos y módulos |
 | Trabajo sin conexión | El cliente web tiene recursos locales y pruebas de caché/offline | Recursos Android empaquetados y catálogos de aves offline | Parcial: falta validar todos los módulos y flujos sin red |
 
-## Hallazgos técnicos
+## Integración añadida en Android\n\nSe agregó `WebModulesActivity`, una pantalla Android que carga la aplicación web de referencia `https://yom-dental-analisis-dentales.vercel.app/` dentro de un WebView. Se agregó un acceso desde las pantallas de inicio de teléfono y tableta, sin quitar los módulos nativos. La pantalla admite JavaScript y almacenamiento DOM, selección de archivos para las entradas de imagen y descarga de informes PDF/archivos Blob a Descargas/YomDental. Los enlaces externos se abren fuera de la aplicación.\n\nEsta integración proporciona acceso a fotografía, modelos, expediente integrado, panorámica, edad y personajes dentistas de la web, pero requiere conexión a internet y no convierte esos módulos en código nativo ni los hace disponibles offline. Los estudios nativos y los estudios de la web todavía no comparten una base de datos.\n\n## Hallazgos técnicos
 
 1. El cliente Android actual es una aplicación nativa Java. No es todavía una copia empaquetada del cliente React/Vite que está desplegado en Vercel.
 2. La pantalla de inicio móvil expone Steiner, postura cráneo-cervical, vía aérea, Tweed, Powell, CVM, Levandoski, Nolla, reabsorción y revisión panorámica. Estos accesos no equivalen por sí solos a los seis módulos de la web.
